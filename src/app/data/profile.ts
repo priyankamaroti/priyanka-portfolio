@@ -126,7 +126,7 @@ export const PROJECTS: Project[] = [
     points: [
       'Standalone components, signals and a typed content file.',
       'Unit tests cover the anomaly check and the page content.',
-      'GitHub Actions builds and deploys it to Firebase Hosting on every push.',
+      'GitHub Actions builds and tests it on every push, and it is hosted on Firebase.',
     ],
     tools: ['Angular', 'TypeScript', 'Tailwind CSS', 'Firebase', 'GitHub Actions'],
     focus: 'software',

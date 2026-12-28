@@ -12,7 +12,7 @@ It includes a small working demo of rolling z-score anomaly detection on simulat
 - TypeScript
 - Tailwind CSS 4
 - Firebase Hosting
-- GitHub Actions, which builds and deploys the site on every push to `main` and creates a preview for each pull request
+- GitHub Actions, which builds and tests the site on every push to `main` and every pull request
 
 ## Run it locally
 
@@ -32,6 +32,13 @@ Then open http://localhost:4200.
 | `npm start` | Starts the development server |
 | `npm run build` | Creates a production build in `dist/` |
 | `npm test` | Runs the unit tests with Vitest |
+
+## Publish it
+
+```bash
+npm run build
+npx firebase-tools deploy --only hosting
+```
 
 ## Project structure
 

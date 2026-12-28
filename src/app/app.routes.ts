@@ -1,18 +1,19 @@
-import { Routes } from '@angular/router';
-import { Overview } from './overview/overview';
-import { Experience } from './experience/experience';
-import { Projects } from './projects/projects';
-import { Skills } from './skills/skills';
-import { Education } from './education/education';
-import { Contact } from './contact/contact';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+import { Home } from './home/home';
+
+/** Keeps links to the old separate pages working by sending them to the matching section. */
+const toSection = (path: string, fragment: string) => ({
+  path,
+  redirectTo: () => inject(Router).createUrlTree(['/'], { fragment }),
+});
 
 export const routes: Routes = [
-  { path: '', component: Overview },
-  { path: 'overview', redirectTo: '', pathMatch: 'full' },
-  { path: 'experience', component: Experience },
-  { path: 'projects', component: Projects },
-  { path: 'skills', component: Skills },
-  { path: 'education', component: Education },
-  { path: 'contact', component: Contact },
+  { path: '', pathMatch: 'full', component: Home },
+  toSection('experience', 'experience'),
+  toSection('projects', 'projects'),
+  toSection('skills', 'skills'),
+  toSection('education', 'skills'),
+  toSection('contact', 'contact'),
   { path: '**', redirectTo: '' },
 ];

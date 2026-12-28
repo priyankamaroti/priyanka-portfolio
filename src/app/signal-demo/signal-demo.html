@@ -1,0 +1,58 @@
+<section class="bg-blush py-10 sm:py-12" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <div class="max-w-xl">
+        <h2 id="demo-title" class="text-2xl font-bold tracking-tight">
+          Try to get a bad reading past it
+        </h2>
+        <p class="mt-2 text-muted">
+          My telemetry project flags odd device readings with a rolling z-score. This is a small
+          version of that check, running on simulated CPU data. The shaded area is what it expects,
+          based on the last 20 readings.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button type="button" class="button button-solid" (click)="addSpike()">Add a spike</button>
+        <button type="button" class="button" (click)="running.set(!running())">
+          {{ running() ? 'Pause' : 'Play' }}
+        </button>
+      </div>
+    </div>
+
+    <svg
+      class="mt-6 h-48 w-full overflow-visible sm:h-56"
+      [attr.viewBox]="'0 0 ' + chart.width + ' ' + chart.height"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label="Line chart of simulated CPU use, with unusual readings circled"
+    >
+      <polygon [attr.points]="normalRange()" class="fill-berry/15" />
+      <polyline
+        [attr.points]="line()"
+        class="fill-none stroke-ink"
+        stroke-width="2"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+      @for (point of anomalies(); track $index) {
+        <!-- A zero-length line with round caps stays circular when the chart stretches. -->
+        <path
+          [attr.d]="'M' + point.x + ' ' + point.y + 'h0'"
+          class="stroke-berry"
+          stroke-width="14"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
+      }
+    </svg>
+
+    <div class="mt-4 flex flex-wrap justify-between gap-x-8 gap-y-2">
+      <p class="tabular-nums">
+        CPU {{ latest().value.toFixed(0) }}%, distance from average
+        {{ (latest().zScore < 0 ? -latest().zScore : latest().zScore).toFixed(1) }} standard
+        deviations
+      </p>
+      <p class="font-semibold text-berry-dark" aria-live="polite">{{ message() }}</p>
+    </div>
+  </div>
+</section>

@@ -1,10 +1,11 @@
-import { Component } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Component, computed, input } from '@angular/core';
+import { byFocus, Focus, SKILLS } from '../data/profile';
 
 @Component({
-  selector: "app-skills",
-  imports: [RouterLink],
-  templateUrl: "./skills.html",
-  styleUrl: "./skills.css",
+  selector: 'app-skills',
+  templateUrl: './skills.html',
 })
-export class Skills {}
+export class Skills {
+  readonly focus = input.required<Focus>();
+  protected readonly groups = computed(() => byFocus(SKILLS, this.focus()));
+}

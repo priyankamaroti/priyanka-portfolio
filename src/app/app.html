@@ -1,7 +1,23 @@
-<app-navbar></app-navbar>
+<header class="sticky top-0 z-10 border-b border-line bg-white">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-8 py-2">
+    <a
+      routerLink="/"
+      queryParamsHandling="preserve"
+      class="flex min-h-11 items-center font-display text-xl font-bold tracking-tight"
+      >Priyanka Maroti</a
+    >
+    <nav aria-label="Sections" class="-mx-2 flex">
+      @for (section of sections; track section.id) {
+        <a
+          routerLink="/"
+          [fragment]="section.id"
+          queryParamsHandling="preserve"
+          class="flex min-h-11 items-center px-2 text-base font-medium text-muted hover:text-berry sm:px-3"
+          >{{ section.label }}</a
+        >
+      }
+    </nav>
+  </div>
+</header>
 
-<main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
-  <router-outlet></router-outlet>
-</main>
-
-<app-footer></app-footer>
+<router-outlet />

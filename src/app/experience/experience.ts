@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { JOBS } from '../data/profile';
 
 @Component({
   selector: 'app-experience',
-  imports: [],
   templateUrl: './experience.html',
-  styleUrl: './experience.css',
 })
-export class Experience {}
+export class Experience {
+  protected readonly jobs = JOBS;
+}

@@ -1,14 +1,13 @@
-<section class="bg-blush py-10 sm:py-12" aria-labelledby="demo-title">
-  <div class="wrap">
+<section class="rounded-md border border-line p-5 sm:p-6" aria-labelledby="demo-title">
+  <div>
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
       <div class="max-w-xl">
-        <h2 id="demo-title" class="text-2xl font-bold tracking-tight">
+        <h4 id="demo-title" class="font-display text-xl font-bold">
           Try to get a bad reading past it
-        </h2>
+        </h4>
         <p class="mt-2 text-muted">
-          My telemetry project flags odd device readings with a rolling z-score. This is a small
-          version of that check, running on simulated CPU data. The shaded area is what it expects,
-          based on the last 20 readings.
+          This is a small version of the check, running on simulated CPU data. The shaded area is
+          what it expects, based on the last 20 readings.
         </p>
       </div>
       <div class="flex gap-3">
@@ -20,7 +19,7 @@
     </div>
 
     <svg
-      class="mt-6 h-48 w-full overflow-visible sm:h-56"
+      class="mt-6 h-40 w-full overflow-visible sm:h-44"
       [attr.viewBox]="'0 0 ' + chart.width + ' ' + chart.height"
       preserveAspectRatio="none"
       role="img"

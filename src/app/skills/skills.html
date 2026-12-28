@@ -1,29 +1,30 @@
-<section id="skills" class="border-t border-line">
-  <div class="wrap grid gap-x-16 gap-y-14 py-16 sm:py-24 lg:grid-cols-[3fr_2fr]">
-    <div>
-      <h2 class="section-title">Skills</h2>
-      <dl class="mt-8 space-y-6">
-        @for (group of groups(); track group.name) {
-          <div class="grid gap-x-8 gap-y-1 sm:grid-cols-[12rem_1fr]">
-            <dt class="font-bold">{{ group.name }}</dt>
-            <dd class="text-muted">{{ group.skills.join(', ') }}</dd>
-          </div>
-        }
-      </dl>
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="section-title">Skills</h2>
+  <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+    @for (group of groups(); track group.name) {
+      <div>
+        <h3 class="text-xl font-bold">{{ group.name }}</h3>
+        <app-tags [tags]="group.skills" />
+      </div>
+    }
+  </div>
+</section>
+
+<section id="education" class="section" aria-labelledby="education-title">
+  <h2 id="education-title" class="section-title">Education</h2>
+  <div class="space-y-8">
+    <div class="grid gap-x-8 gap-y-1 sm:grid-cols-[8.5rem_1fr]">
+      <p class="text-base text-muted">Sep&nbsp;2022 to Apr&nbsp;2026</p>
+      <div>
+        <h3 class="text-xl leading-snug font-bold">B.Tech, Computer Science</h3>
+        <p>Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar</p>
+      </div>
     </div>
-    <div>
-      <h2 class="section-title">Education</h2>
-      <div class="mt-8 space-y-6">
-        <div>
-          <h3 class="text-xl leading-snug font-bold">B.Tech, Computer Science</h3>
-          <p>Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar</p>
-          <p class="text-muted">Sep 2022 to Apr 2026</p>
-        </div>
-        <div>
-          <h3 class="text-xl leading-snug font-bold">Higher Secondary School Certificate</h3>
-          <p>Birla Balika Vidyapeeth, Pilani</p>
-          <p class="text-muted">Apr 2020 to Mar 2022</p>
-        </div>
+    <div class="grid gap-x-8 gap-y-1 sm:grid-cols-[8.5rem_1fr]">
+      <p class="text-base text-muted">Apr&nbsp;2020 to Mar&nbsp;2022</p>
+      <div>
+        <h3 class="text-xl leading-snug font-bold">Higher Secondary School Certificate</h3>
+        <p>Birla Balika Vidyapeeth, Pilani</p>
       </div>
     </div>
   </div>

@@ -1,49 +1,32 @@
-<section id="projects" class="wrap py-16 sm:py-24" aria-labelledby="projects-title">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <h2 id="projects-title" class="section-title">Projects</h2>
-    <nav class="flex gap-1 rounded-md border border-line p-1" aria-label="Project order">
-      @for (option of options; track option.value) {
-        <a
-          routerLink="/"
-          [queryParams]="{ for: option.value }"
-          fragment="projects"
-          class="flex min-h-10 items-center rounded px-4 text-base font-semibold"
-          [class]="focus() === option.value ? 'bg-ink text-white' : 'text-muted hover:text-ink'"
-          [attr.aria-current]="focus() === option.value ? 'true' : null"
-          >{{ option.label }}</a
-        >
-      }
-    </nav>
-  </div>
-
-  <div class="mt-8">
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="section-title">Projects</h2>
+  <div class="space-y-14">
     @for (project of projects(); track project.name) {
-      <article class="grid gap-x-12 gap-y-4 border-t border-line py-9 md:grid-cols-2">
-        <div>
-          <h3 class="text-2xl leading-tight font-bold tracking-tight">{{ project.name }}</h3>
-          @if (project.inProgress) {
-            <p class="mt-2 font-semibold text-signal">In progress</p>
+      <article>
+        <h3 class="text-2xl leading-tight font-bold tracking-tight">{{ project.name }}</h3>
+        @if (project.inProgress) {
+          <p class="mt-1 font-semibold text-signal">In progress</p>
+        }
+        <p class="mt-3 text-lg">{{ project.summary }}</p>
+        @if (project.hasDemo) {
+          <app-signal-demo class="my-6 block" />
+        }
+        <ul class="points mt-3">
+          @for (point of project.points; track point) {
+            <li>{{ point }}</li>
           }
-          <p class="mt-3 max-w-md text-muted">{{ project.summary }}</p>
-          @if (project.repo || project.live) {
-            <p class="mt-4 flex gap-6">
-              @if (project.repo) {
-                <a class="text-link" [href]="project.repo">View the code</a>
-              }
-              @if (project.live) {
-                <a class="text-link" [href]="project.live">Open the live version</a>
-              }
-            </p>
-          }
-        </div>
-        <div>
-          <ul class="list-disc space-y-2 pl-5 marker:text-berry">
-            @for (point of project.points; track point) {
-              <li>{{ point }}</li>
+        </ul>
+        <app-tags [tags]="project.tools" />
+        @if (project.repo || project.live) {
+          <p class="mt-5 flex flex-wrap gap-3">
+            @if (project.repo) {
+              <a class="button" [href]="project.repo">View the code</a>
             }
-          </ul>
-          <p class="mt-4 text-muted">Built with {{ project.tools.join(', ') }}</p>
-        </div>
+            @if (project.live) {
+              <a class="button" [href]="project.live">Open the live version</a>
+            }
+          </p>
+        }
       </article>
     }
   </div>

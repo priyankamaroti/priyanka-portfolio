@@ -18,7 +18,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 1rem;
   }
 
   body {
@@ -43,23 +43,27 @@
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .section {
+    @apply border-t border-line py-14 sm:py-16;
+  }
+
+  #about {
+    @apply border-t-0 pt-0;
   }
 
   .section-title {
-    @apply text-3xl font-bold tracking-tight sm:text-4xl;
-  }
-
-  .text-link {
-    @apply font-semibold text-berry underline decoration-line decoration-2 underline-offset-4 hover:decoration-berry;
+    @apply mb-8 text-3xl font-bold tracking-tight;
   }
 
   .button {
-    @apply inline-flex min-h-11 cursor-pointer items-center rounded-md border-2 border-berry px-5 py-2 font-semibold text-berry hover:bg-blush;
+    @apply inline-flex min-h-11 cursor-pointer items-center rounded-md border-2 border-berry px-4 py-2 text-base font-semibold text-berry hover:bg-blush;
   }
 
   .button-solid {
     @apply bg-berry text-white hover:border-berry-dark hover:bg-berry-dark;
+  }
+
+  .points {
+    @apply list-disc space-y-1.5 pl-5 marker:text-berry;
   }
 }

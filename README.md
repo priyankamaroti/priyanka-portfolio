@@ -39,12 +39,13 @@ Then open http://localhost:4200.
 src/app/
   data/profile.ts   All the site's content, in one typed file
   home/             Puts the sections together and reads ?for=data
-  hero/             Introduction
+  sidebar/          Name, menu and main links
+  about/            Introduction
   signal-demo/      Anomaly detection demo, with anomaly.ts holding the logic
   projects/  experience/  skills/  contact/
 ```
 
-To update the site, edit `src/app/data/profile.ts`. The introduction is in `hero/hero.html` and education is in `skills/skills.html`.
+To update the site, edit `src/app/data/profile.ts`. The introduction is in `about/about.ts` and education is in `skills/skills.html`.
 
 ## Contact
 

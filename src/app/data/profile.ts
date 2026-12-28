@@ -8,6 +8,7 @@ export interface Job {
   dates: string;
   note?: string;
   points: string[];
+  tools: string[];
 }
 
 export interface Project {
@@ -17,6 +18,8 @@ export interface Project {
   tools: string[];
   focus: Focus;
   inProgress?: boolean;
+  /** Shows the anomaly detection demo under this project. */
+  hasDemo?: boolean;
   /** Only add a link once the page behind it is public. */
   repo?: string;
   live?: string;
@@ -35,16 +38,31 @@ export const LINKS = {
   resume: 'assets/Priyanka_Maroti_Resume.pdf',
 };
 
-export const HEADLINES: Record<Focus, string> = {
-  software: 'I build web interfaces, and I test the data behind them.',
-  data: 'I clean, check and model data, then build the screens that show it.',
+export const INTRO: Record<Focus, { role: string; line: string }> = {
+  software: {
+    role: 'Software developer',
+    line: 'I build web interfaces in Angular, and I test the data behind them.',
+  },
+  data: {
+    role: 'Developer and data analyst',
+    line: 'I clean, check and model data, then build the screens that show it.',
+  },
 };
+
+export const SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
 
 export const JOBS: Job[] = [
   {
     company: 'Unifive Technology',
     title: 'Software Developer Intern',
-    dates: 'Oct 2026 to present',
+    dates: 'Oct 2026 to present',
     note: 'Working on AI Kaksha, a school management platform.',
     points: [
       'Build and maintain reusable UI components in Angular and TypeScript.',
@@ -52,34 +70,38 @@ export const JOBS: Job[] = [
       'Design and build new UI modules with the team, keeping layout and shared components consistent.',
       'Debug interface defects and update existing components as requirements change.',
     ],
+    tools: ['Angular', 'TypeScript', 'Git', 'Code review'],
   },
   {
     company: 'Osmosys Software Solution',
     title: 'Product Operations',
-    dates: 'Jun 2026 to Sep 2026',
+    dates: 'Jun 2026 to Sep 2026',
     points: [
       'Analyzed workflows and application data across 7+ product modules to find gaps affecting reporting accuracy and stability.',
       'Tracked and documented 50+ defects, working with product managers and developers on root causes and fixes.',
       'Tested reports, CSV exports and configurations before results reached stakeholders.',
     ],
+    tools: ['Software testing', 'Defect tracking', 'Root cause analysis'],
   },
   {
     company: 'Knowfinity Academy LLP',
     title: 'Associate',
-    dates: 'Aug 2025 to May 2026',
+    dates: 'Aug 2025 to May 2026',
     points: [
       'Analyzed workforce data in Excel to identify trends and KPIs, and presented recommendations to leadership.',
       'Built and maintained recurring performance reports with stakeholders from several teams.',
     ],
+    tools: ['Excel', 'KPI reporting'],
   },
   {
     company: 'IIT Guwahati',
     title: 'Data Science Intern',
-    dates: 'May 2025 to Jun 2025',
+    dates: 'May 2025 to Jun 2025',
     points: [
       'Built and validated machine learning models in Python on large structured datasets, reaching 89% prediction accuracy.',
       'Automated data cleaning and transformation, reducing preprocessing errors by 28%.',
     ],
+    tools: ['Python', 'Pandas', 'Scikit-learn'],
   },
 ];
 
@@ -96,6 +118,7 @@ export const PROJECTS: Project[] = [
     tools: ['Python', 'SQL', 'pytest', 'Angular', 'Ionic', 'Firebase'],
     focus: 'software',
     inProgress: true,
+    hasDemo: true,
   },
   {
     name: 'This portfolio',

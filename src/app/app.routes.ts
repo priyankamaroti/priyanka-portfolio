@@ -13,7 +13,7 @@ export const routes: Routes = [
   toSection('experience', 'experience'),
   toSection('projects', 'projects'),
   toSection('skills', 'skills'),
-  toSection('education', 'skills'),
+  toSection('education', 'education'),
   toSection('contact', 'contact'),
   { path: '**', redirectTo: '' },
 ];

@@ -1,5 +1,5 @@
 <header
-  class="bg-ink px-5 py-10 text-white sm:px-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:px-10 lg:py-10"
+  class="border-line bg-blush lg:border-r px-5 py-10 sm:px-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:px-10 lg:py-10"
 >
   <img
     class="size-24 rounded-full object-cover object-[50%_12%]"
@@ -9,8 +9,8 @@
     alt="Priyanka Maroti"
   />
   <h1 class="mt-5 text-4xl font-extrabold tracking-tight lg:text-[2.6rem]">Priyanka Maroti</h1>
-  <p class="mt-3 text-xl font-semibold">{{ intro().role }}</p>
-  <p class="mt-3 max-w-sm text-white/80">{{ intro().line }}</p>
+  <p class="mt-3 text-xl font-semibold text-berry-dark">{{ intro().role }}</p>
+  <p class="mt-3 max-w-sm text-muted">{{ intro().line }}</p>
 
   <nav aria-label="Sections" class="mt-7 hidden lg:block">
     <ul>
@@ -20,11 +20,11 @@
             routerLink="/"
             [fragment]="section.id"
             queryParamsHandling="preserve"
-            class="flex min-h-9 items-center border-l-4 pl-4 outline-white hover:text-white"
+            class="flex min-h-9 items-center border-l-4 pl-4 hover:text-berry-dark"
             [class]="
               active() === section.id
-                ? 'border-berry font-semibold text-white'
-                : 'border-white/20 text-white/75'
+                ? 'border-berry font-semibold text-berry-dark'
+                : 'border-berry/20 text-muted'
             "
             [attr.aria-current]="active() === section.id ? 'true' : null"
             >{{ section.label }}</a
@@ -35,12 +35,8 @@
   </nav>
 
   <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3 lg:mt-auto lg:pt-6">
-    <a class="button button-solid outline-white" [href]="links.resume" download>Download resume</a>
-    <a class="py-2 font-semibold underline underline-offset-4 outline-white" [href]="links.github"
-      >GitHub</a
-    >
-    <a class="py-2 font-semibold underline underline-offset-4 outline-white" [href]="links.linkedin"
-      >LinkedIn</a
-    >
+    <a class="button button-solid" [href]="links.resume" download>Download resume</a>
+    <a class="py-2 font-semibold underline underline-offset-4" [href]="links.github">GitHub</a>
+    <a class="py-2 font-semibold underline underline-offset-4" [href]="links.linkedin">LinkedIn</a>
   </div>
 </header>

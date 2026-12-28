@@ -7,15 +7,18 @@ import { Component } from '@angular/core';
       <h2 id="about-title" class="section-title">About</h2>
       <div class="space-y-4 text-lg">
         <p>
-          I'm a computer science graduate in Hyderabad, working as a Software Developer Intern at
-          Unifive Technology. I build reusable Angular and TypeScript components for AI Kaksha, a
-          school management platform.
+          I'm a computer science graduate from KIIT, based in Hyderabad. I like working where
+          software and data meet: building something people can use, and making sure the information
+          it shows them is right.
         </p>
         <p>
-          Before that I worked in product operations at Osmosys, where I tracked down defects and
-          checked data across seven product modules, and trained machine learning models as an
-          intern at IIT Guwahati. That's why I care about whether the numbers on a screen are right,
-          as well as how the screen works.
+          I'm at my best tracking down a problem. I want to know why something broke, not just how
+          to make the error go away. I also enjoy explaining technical things in plain language, so
+          developers and everyone else can work from the same picture.
+        </p>
+        <p>
+          Outside of code, I've been a delegate at Model United Nations, which taught me to research
+          quickly, listen, and argue a point calmly.
         </p>
         <p>I'm looking for software development and data analyst roles.</p>
       </div>

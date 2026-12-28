@@ -36,7 +36,6 @@ export const LINKS = {
   phone: '+918945523084',
   linkedin: 'https://www.linkedin.com/in/priyanka-maroti-btech/',
   github: 'https://github.com/priyankamaroti',
-  resume: 'assets/Priyanka_Maroti_Resume.pdf',
 };
 
 export const INTRO: Record<Focus, { role: string; line: string }> = {

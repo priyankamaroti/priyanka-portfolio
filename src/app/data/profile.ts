@@ -33,6 +33,7 @@ export interface SkillGroup {
 
 export const LINKS = {
   email: 'priyankamaroti04@gmail.com',
+  phone: '+918945523084',
   linkedin: 'https://www.linkedin.com/in/priyanka-maroti-btech/',
   github: 'https://github.com/priyankamaroti',
   resume: 'assets/Priyanka_Maroti_Resume.pdf',

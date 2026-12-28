@@ -41,7 +41,7 @@ export const LINKS = {
 export const INTRO: Record<Focus, { role: string; line: string }> = {
   software: {
     role: 'Software developer',
-    line: 'I build web interfaces in Angular, and I test the data behind them.',
+    line: 'I build software people can rely on, from the interface to the data behind it.',
   },
   data: {
     role: 'Developer and data analyst',

@@ -55,6 +55,7 @@ export const SECTIONS = [
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
+  { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -66,11 +67,12 @@ export const JOBS: Job[] = [
     note: 'Working on AI Kaksha, a school management platform.',
     points: [
       'Build and maintain reusable UI components in Angular and TypeScript.',
+      'Develop backend features with Firebase Firestore that store and retrieve data for the live platform.',
       'Raise pull requests for new features, UI improvements and defect fixes, and take them through team code review.',
       'Design and build new UI modules with the team, keeping layout and shared components consistent.',
       'Debug interface defects and update existing components as requirements change.',
     ],
-    tools: ['Angular', 'TypeScript', 'Git', 'Code review'],
+    tools: ['Angular', 'TypeScript', 'Firebase Firestore', 'Git', 'Code review'],
   },
   {
     company: 'Osmosys Software Solution',
@@ -111,14 +113,16 @@ export const PROJECTS: Project[] = [
     summary:
       'Collects CPU, memory, battery and disk readings from devices, then flags the ones that look wrong.',
     points: [
-      'A Python pipeline cleans, validates, transforms and stores each reading.',
-      'SQL queries produce the metrics, and pytest tests check data quality.',
+      'A Python pipeline cleans, validates, transforms and stores each reading in SQL.',
+      'Six SQL queries produce the metrics, and 50 pytest tests run on every push with GitHub Actions.',
       'An Ionic and Angular dashboard on Firestore streams live readings and marks anomalies with a rolling z-score.',
+      'Tuning the detection on simulated faults raised precision from 37% to 97% while keeping 96% recall.',
     ],
     tools: ['Python', 'SQL', 'pytest', 'Angular', 'Ionic', 'Firebase'],
     focus: 'software',
-    inProgress: true,
     hasDemo: true,
+    repo: 'https://github.com/priyankamaroti/device-health-telemetry',
+    live: 'https://device-health-a145e.web.app/',
   },
   {
     name: 'This portfolio',
@@ -179,6 +183,34 @@ export const SKILLS: SkillGroup[] = [
     name: 'Data',
     focus: 'data',
     skills: ['SQL', 'Pandas', 'NumPy', 'Scikit-learn', 'Power BI', 'Excel'],
+  },
+];
+
+export interface Certificate {
+  name: string;
+  issuer: string;
+  date: string;
+  link: string;
+}
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    name: 'Complete Data Analyst Bootcamp From Basics To Advanced',
+    issuer: 'Udemy',
+    date: 'Jan 2027',
+    link: 'https://www.udemy.com/certificate/UC-cc0e3aa9-8cdb-498e-ba42-abbb71461b89/',
+  },
+  {
+    name: 'SQL (Intermediate)',
+    issuer: 'HackerRank',
+    date: 'Jan 2027',
+    link: 'https://www.hackerrank.com/certificates/iframe/8bdf8f7bba39',
+  },
+  {
+    name: 'Software Engineer',
+    issuer: 'HackerRank',
+    date: 'Dec 2026',
+    link: 'https://www.hackerrank.com/certificates/iframe/bb291e7bc6b4',
   },
 ];
 

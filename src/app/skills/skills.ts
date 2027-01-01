@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { byFocus, Focus, SKILLS } from '../data/profile';
+import { byFocus, CERTIFICATES, Focus, SKILLS } from '../data/profile';
 import { Tags } from '../tags/tags';
 
 @Component({
@@ -9,5 +9,6 @@ import { Tags } from '../tags/tags';
 })
 export class Skills {
   readonly focus = input.required<Focus>();
+  protected readonly certificates = CERTIFICATES;
   protected readonly groups = computed(() => byFocus(SKILLS, this.focus()));
 }

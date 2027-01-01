@@ -26,6 +26,15 @@ describe('Portfolio', () => {
     expect((await open('/experience')).querySelector('#experience')).toBeTruthy();
   });
 
+  it('links the telemetry project to its code and demo', async () => {
+    const project = (await open('/')).querySelector('#projects article');
+    const links = [...project!.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    expect(links).toEqual([
+      'https://github.com/priyankamaroti/device-health-telemetry',
+      'https://device-health-a145e.web.app/',
+    ]);
+  });
+
   it('has no empty links', async () => {
     const links = [...(await open('/')).querySelectorAll('a')];
     expect(links.length).toBeGreaterThan(0);

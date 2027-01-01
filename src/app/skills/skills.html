@@ -29,3 +29,24 @@
     </div>
   </div>
 </section>
+
+<section id="certificates" class="section" aria-labelledby="certificates-title">
+  <h2 id="certificates-title" class="section-title">Certificates</h2>
+  <ul class="space-y-6">
+    @for (certificate of certificates; track certificate.link) {
+      <li class="grid gap-x-8 gap-y-1 sm:grid-cols-[8.5rem_1fr]">
+        <p class="text-base text-muted">{{ certificate.date }}</p>
+        <div>
+          <h3 class="text-xl leading-snug font-bold">
+            <a
+              class="underline decoration-berry decoration-2 underline-offset-4 hover:text-berry"
+              [href]="certificate.link"
+              >{{ certificate.name }}</a
+            >
+          </h3>
+          <p>{{ certificate.issuer }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
